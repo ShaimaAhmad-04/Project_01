@@ -1,18 +1,16 @@
 import express from 'express';
-import { router } from './routes/index.js';
+import { router } from './routes/index.ts';
 import { Pool } from 'pg';
 import dotenv from 'dotenv';
+import { errorHandler, notFound } from './middlewares/error-handler.ts';
 
 
 export const app = express();
 
-app.use(express.json());
-
 //registering to middleware
+
+app.use(express.json());
 app.use('/api', router);
+app.use(notFound);
+app.use(errorHandler);
 
-dotenv.config();
-
-export const pool = new Pool({
-    connectionString: process.env.DATABASE_URL
-});

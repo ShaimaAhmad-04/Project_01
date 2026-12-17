@@ -1,10 +1,11 @@
 import { randomUUID } from "node:crypto";
-import { pool } from "../app";
+import { pool } from "../database";
 import type { Booking } from "../interfaces/booking.interface";
 
 
 
 export async function getAllBookings() {
+    //add pagination later
     return await pool.query("select * from bookings;")
 }
 
@@ -22,7 +23,7 @@ export async function createBooking(body: Partial<Omit<Booking, 'id'>>) {
          (id,customer_name,title,date,status)
           VALUES ($1,$2,$3,$4,$5)
           RETURNING *`,
-        [id, body.customerName, body.title, body.date, body.status])
+        [id, body.customer_name, body.title, body.date, body.status])
 
     return (newBooking.rows)
 }
@@ -36,7 +37,7 @@ export async function updateBooking(id: any, body: Partial<Omit<Booking, 'id' | 
        date = COALESCE($3, date)
         WHERE id = $4
          RETURNING *`,
-        [body.customerName ?? null, body.title ?? null, body.date ?? null, id]
+        [body.customer_name ?? null, body.title ?? null, body.date ?? null, id]
     );
     return updatedBooking;
 
