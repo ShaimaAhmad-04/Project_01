@@ -1,6 +1,5 @@
 import type { Request, Response } from 'express';
 import { createBooking, getAllBookings, getBookingById, updateBooking } from '../services/booking.services';
-import { error } from 'node:console';
 import type { Booking } from '../interfaces/booking.interface';
 
 
@@ -15,7 +14,7 @@ export const getById = async (req: Request, res: Response) => {
     const bookings = await getBookingById(id)
 
     if (!bookings.rows.length) {
-        res.status(404).json({ message: 'No booking found' })
+       return res.status(404).json({ message: 'No booking found' })
     }
     res.status(200).json(bookings.rows)
 };

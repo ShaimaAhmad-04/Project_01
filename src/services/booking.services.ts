@@ -28,16 +28,16 @@ export async function createBooking(body: Partial<Omit<Booking, 'id'>>) {
     return (newBooking.rows)
 }
 
-export async function updateBooking(id: any, body: Partial<Omit<Booking, 'id' | 'status'>>) {
-    // PostgreSQL example using pg
+export async function updateBooking(id: any, body: Partial<Omit<Booking, 'id'>>) {
     const updatedBooking = await pool.query(
         `UPDATE bookings
        SET customer_name = COALESCE($1, customer_name),
        title = COALESCE($2, title),
-       date = COALESCE($3, date)
-        WHERE id = $4
+       date = COALESCE($3, date),
+       status = COALESCE($4, status)
+        WHERE id = $5
          RETURNING *`,
-        [body.customer_name ?? null, body.title ?? null, body.date ?? null, id]
+        [body.customer_name ?? null, body.title ?? null, body.date ?? null, body.status ?? null, id]
     );
     return updatedBooking;
 

@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { create, getAll, getById, update } from '../controllers/booking.controller.ts';
-import { createBookingSchema, updateBookingSchema } from '../schemas/booking,schema.ts';
+import { createBookingSchema, updateBookingSchema } from '../schemas/booking.schema.ts';
 import { validate } from '../middlewares/validate.ts';
 
 export const bookingRouter  = Router();
