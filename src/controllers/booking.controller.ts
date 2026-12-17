@@ -1,7 +1,6 @@
 import type { Request, Response } from 'express';
-import { createBooking, getAllBookings, getBookingById, updateBooking } from '../services/booking.services';
-import type { Booking } from '../interfaces/booking.interface';
-
+import { createBooking, getAllBookings, getBookingById, updateBooking } from '../services/booking.services.ts';
+import type { CreateBooking } from '../schemas/booking.schema.ts';
 
 export const getAll = async (req: Request, res: Response) => {
     const bookings = await getAllBookings()
@@ -12,15 +11,11 @@ export const getAll = async (req: Request, res: Response) => {
 export const getById = async (req: Request, res: Response) => {
     const id = req.params.id
     const bookings = await getBookingById(id)
-
-    if (!bookings.rows.length) {
-       return res.status(404).json({ message: 'No booking found' })
-    }
     res.status(200).json(bookings.rows)
 };
 export const create = async (req: Request, res: Response) => {
-
-    const body = req.body as Booking
+    
+    const body: CreateBooking = req.body;
     const newBook = await createBooking(body)
     return res.status(201).json({
         message: "New Booking Successfully Created",

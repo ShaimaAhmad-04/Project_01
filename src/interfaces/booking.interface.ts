@@ -1,4 +1,4 @@
-import type { BookingStatus } from "../types/booking-status";
+import type { BookingStatus } from "../types/booking-status.ts";
 
 export interface Booking {
     id: string;
