@@ -14,9 +14,8 @@ export const getById = async (req: Request, res: Response) => {
     const id = req.params.id
     const bookings = await getBookingById(id)
 
-    if (!bookings) {
-        res.status(404).json({ message: 'No booking found' }
-        )
+    if (!bookings.rows.length) {
+        res.status(404).json({ message: 'No booking found' })
     }
     res.status(200).json(bookings.rows)
 };
