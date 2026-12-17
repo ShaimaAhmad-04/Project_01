@@ -1,0 +1,16 @@
+INSERT INTO bookings (id, customer_name, title, date, status)
+VALUES
+(
+    gen_random_uuid(),
+    'John Smith',
+    'Website Development Consultation',
+    '2026-12-18',
+    'Pending'
+),
+(
+    gen_random_uuid(),
+    'Sarah Johnson',
+    'UI/UX Design Meeting',
+    '2026-12-19',
+    'Confirmed'
+);
