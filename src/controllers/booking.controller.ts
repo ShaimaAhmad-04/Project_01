@@ -5,16 +5,16 @@ import type { CreateBooking } from '../schemas/booking.schema.ts';
 export const getAll = async (req: Request, res: Response) => {
     const bookings = await getAllBookings()
 
-    res.status(200).json(bookings.rows)
+    return res.status(200).json(bookings.rows)
 };
 
 export const getById = async (req: Request, res: Response) => {
     const id = req.params.id
     const bookings = await getBookingById(id)
-    res.status(200).json(bookings.rows)
+    return res.status(200).json(bookings.rows)
 };
 export const create = async (req: Request, res: Response) => {
-    
+
     const body: CreateBooking = req.body;
     const newBook = await createBooking(body)
     return res.status(201).json({

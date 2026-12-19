@@ -9,3 +9,4 @@ CREATE TABLE IF NOT EXISTS bookings (
                 CHECK (status IN ('pending', 'confirmed', 'cancelled')),
   created_at    timestamptz NOT NULL DEFAULT now()
 );
+
