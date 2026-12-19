@@ -9,3 +9,6 @@ ALTER TABLE users Drop COLUMN role;
 ALTER TABLE users Add COLUMN isAdmin Boolean default false;
 
 INSERT INTO users (email, password_hash, isAdmin) VALUES ('Admin@example.com','1234', true);
+ALTER TABLE users Add COLUMN name text not null;
+INSERT INTO users (name, email, password_hash, isAdmin) VALUES ('Admin', 'Admin@example.com','1234', true);
+ALTER TABLE users Add COLUMN created_at timestamp not null default now();

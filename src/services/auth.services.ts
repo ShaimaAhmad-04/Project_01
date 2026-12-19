@@ -11,12 +11,13 @@ export async function registerUser({ email, name, password }: z.infer<typeof sig
     try {
         const { rows } = await pool.query(
             `INSERT INTO users (email, name, password_hash) VALUES ($1, $2, $3)
-         RETURNING id, email, name, role, created_at`,
+        `,
             [email, name, hash]
         );
         const payload = {
             id: rows[0].id,
-            email: rows[0].email,
+            name: rows[0].name,
+            isAdmin: rows[0].isadmin
         }
         const token = generateToken(payload);
         return { user: rows[0], token };
@@ -40,10 +41,11 @@ export async function loginUser({ email, password }: z.infer<typeof loginSchema>
     //create payload to assign to token
     const payload = {
         id: user.id,
-        email: user.email,
+        name: user.name,
+        isAdmin: user.isadmin
     }
     const token = generateToken(payload);
-    return { user, token };
+    return {  token };
 }
 
 function generateToken(payload: object) {
